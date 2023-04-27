@@ -117,26 +117,3 @@ subplot(312)
 plot(t,w,'g','LineWidth',2),grid('on'),xlabel('Tiempo[s]'),ylabel('[rad/s]'),legend('Velocidad Angular (w)');
 subplot(313)
 plot(t,Error,'r','LineWidth',2),grid('on'),xlabel('Tiempo[s]'),ylabel('[metros]'),legend('Error de posición (m)');
-
-
-## Resultados
-### a) (1, 2) 
-### b) (3, 7) 
-### c) (6, 0)   
-### d) (-4, 5)   
-### e) (-6, 0)  
-### f) (-1, 0)  
-### g) (-7, -7)   
-### h) (-2, -4)   
-### i) (- 0.5, -0.5) 
-### j) (1, -3)  
-### k) (3, -5) 
-### l) (8, 0) 
-### m) (0, -3)   
-### n) (0, 9)  
-### ñ) (0, -1)   
-### o) (-5, -10)   
-### p) (7, -7)   
-### q) (3, -1)  
-### r) (- 10, -10)   
-### s) (10, 9)
