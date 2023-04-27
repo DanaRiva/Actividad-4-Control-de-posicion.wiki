@@ -28,7 +28,7 @@ hx(1)= x1(1);
 hy(1)= y1(1);
 ```
 
-Iniciamos el loop de la simulación donde se añaden los valores necesarios para el controlador, el error, se calcula la magnitud del error 
+Iniciamos el loop de la simulación donde se añaden los valores necesarios para el controlador, el error, se calcula la magnitud del error y se crean las matrices de error, la jacobiana y la de ganancias, se aplica la ley de control y se calcula la velocidad angular y lineal y finalmente se aplica el control usando la integración de la velocidad angular
 ``` matlab
 for k=1:N 
 
@@ -63,6 +63,60 @@ for k=1:N
     
 end
 ```
+
+Definimos los valores de la gráfica de fondo que sirve como plano de referencia para la trayectoria que describe el robot 
+``` matlab
+scene=figure;  
+set(scene,'Color','white'); 
+set(gca,'FontWeight','bold') ;
+sizeScreen=get(0,'ScreenSize'); 
+set(scene,'position',sizeScreen); 
+camlight('headlight'); 
+axis equal; 
+grid on; 
+box on; 
+xlabel('x(m)'); ylabel('y(m)'); zlabel('z(m)'); 
+
+view([-0.1 35]); 
+axis([-8 8 -8 8 0 1]); 
+
+scale = 4;
+MobileRobot;
+H1=MobilePlot(x1(1),y1(1),phi(1),scale);hold on;
+
+H2=plot3(hx(1),hy(1),0,'r','lineWidth',2);
+H3=plot3(hxd,hyd,0,'bo','lineWidth',2); 
+H4=plot3(hx(1),hy(1),0,'go','lineWidth',2)
+```
+
+Definimos los pasos para el recorrido de la simulación y con esto se inicia el ciclo que va a posicionar al robot en cada uno de los pasos 
+``` matlab
+step=1;
+
+for k=1:step:N
+
+    delete(H1);    
+    delete(H2);
+    
+    H1=MobilePlot(x1(k),y1(k),phi(k),scale);
+    H2=plot3(hx(1:k),hy(1:k),zeros(1,k),'r','lineWidth',2);
+    
+    pause(ts);
+
+end
+```
+
+Por último nos regresa una figura con tres gráficas que nos muestran las velocidades angular y lineal durante el recorrido, de igual manera nos muestra las variaciones en el error
+``` matlab
+graph=figure; 
+set(graph,'position',sizeScreen); 
+subplot(311)
+subplot(311)
+plot(t,v,'b','LineWidth',2),grid('on'),xlabel('Tiempo[s]'),ylabel('m/s'),legend('Velocidad Lineal (v)');
+subplot(312)
+plot(t,w,'g','LineWidth',2),grid('on'),xlabel('Tiempo[s]'),ylabel('[rad/s]'),legend('Velocidad Angular (w)');
+subplot(313)
+plot(t,Error,'r','LineWidth',2),grid('on'),xlabel('Tiempo[s]'),ylabel('[metros]'),legend('Error de posición (m)');
 
 
 ## Resultados
